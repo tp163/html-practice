@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Video Player with Captions</title>
+</head>
+<body>
+  <main>
+    <h1>Video with Captions & Poster</h1>
+
+    <video controls width="640" poster="https://placehold.co/640x360" preload="metadata">
+      <source src="sample-video.mp4" type="video/mp4">
+      <source src="sample-video.webm" type="video/webm">
+      <track kind="captions" src="captions-en.vtt" srclang="en" label="English" default>
+      <p>Your browser doesn't support HTML5 video. <a href="sample-video.mp4">Download the video</a> instead.</p>
+    </video>
+
+    <p>
+      Note: replace the <code>source</code> and <code>track</code> paths with real files
+      to test playback and captions locally.
+    </p>
+  </main>
+</body>
+</html>

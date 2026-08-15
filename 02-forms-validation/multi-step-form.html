@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multi-Step Form</title>
+  <style>
+    .step { display: none; }
+    .step.active { display: block; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Registration</h1>
+
+    <form id="multi-step-form" novalidate>
+      <div class="step active" data-step="1">
+        <h2>Step 1: Account</h2>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+        <button type="button" data-next>Next</button>
+      </div>
+
+      <div class="step" data-step="2">
+        <h2>Step 2: Profile</h2>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+        <button type="button" data-prev>Back</button>
+        <button type="button" data-next>Next</button>
+      </div>
+
+      <div class="step" data-step="3">
+        <h2>Step 3: Confirm</h2>
+        <p>Review your info and submit.</p>
+        <button type="button" data-prev>Back</button>
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+
+    <script>
+      const form = document.getElementById('multi-step-form');
+      const steps = [...form.querySelectorAll('.step')];
+      let current = 0;
+
+      function showStep(index) {
+        steps.forEach((s, i) => s.classList.toggle('active', i === index));
+      }
+
+      form.addEventListener('click', (e) => {
+        const activeStep = steps[current];
+        const input = activeStep.querySelector('input');
+
+        if (e.target.matches('[data-next]')) {
+          if (input && !input.checkValidity()) {
+            input.reportValidity();
+            return;
+          }
+          current = Math.min(current + 1, steps.length - 1);
+          showStep(current);
+        }
+
+        if (e.target.matches('[data-prev]')) {
+          current = Math.max(current - 1, 0);
+          showStep(current);
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Registration complete!');
+      });
+    </script>
+  </main>
+</body>
+</html>

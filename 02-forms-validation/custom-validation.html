@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Custom Form Validation</title>
+</head>
+<body>
+  <main>
+    <h1>Sign Up</h1>
+
+    <form id="signup-form" novalidate>
+      <div>
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username"
+               pattern="[a-zA-Z0-9_]{4,15}"
+               title="4-15 characters, letters/numbers/underscore only"
+               required>
+        <span class="error" id="username-error"></span>
+      </div>
+
+      <div>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password"
+               minlength="8" required>
+        <span class="error" id="password-error"></span>
+      </div>
+
+      <div>
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" name="confirm" required>
+        <span class="error" id="confirm-error"></span>
+      </div>
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <script>
+      const form = document.getElementById('signup-form');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+
+        const username = document.getElementById('username');
+        const password = document.getElementById('password');
+        const confirm = document.getElementById('confirm');
+
+        document.querySelectorAll('.error').forEach(el => el.textContent = '');
+
+        if (!username.checkValidity()) {
+          document.getElementById('username-error').textContent = username.validationMessage;
+          valid = false;
+        }
+
+        if (password.value !== confirm.value) {
+          document.getElementById('confirm-error').textContent = 'Passwords do not match';
+          valid = false;
+        }
+
+        if (valid) {
+          alert('Form submitted successfully!');
+          form.reset();
+        }
+      });
+    </script>
+  </main>
+</body>
+</html>

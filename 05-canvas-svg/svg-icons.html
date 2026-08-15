@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Inline SVG Icon System</title>
+  <style>
+    .icon { width: 32px; height: 32px; fill: currentColor; }
+    .icon-row { display: flex; gap: 1rem; color: #333; }
+    .icon-row button { color: crimson; background: none; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SVG Sprite / Symbol System</h1>
+
+    <!-- Hidden sprite sheet, referenced via <use> -->
+    <svg style="display: none;">
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/>
+      </symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24">
+        <path d="M12 21s-6.7-4.35-9.33-8.2C.87 9.77 2 6 5.5 5.09 7.86 4.47 10 5.6 12 8c2-2.4 4.14-3.53 6.5-2.91C22 6 23.13 9.77 21.33 12.8 18.7 16.65 12 21 12 21z"/>
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M6 7h12v13a1 1 0 01-1 1H7a1 1 0 01-1-1V7zM9 3h6l1 2H8l1-2zM4 7h16"/>
+      </symbol>
+    </svg>
+
+    <div class="icon-row">
+      <svg class="icon"><use href="#icon-star"></use></svg>
+      <svg class="icon"><use href="#icon-heart"></use></svg>
+      <svg class="icon"><use href="#icon-trash"></use></svg>
+    </div>
+
+    <p>Using icons in interactive elements:</p>
+    <div class="icon-row">
+      <button aria-label="Favorite">
+        <svg class="icon"><use href="#icon-heart"></use></svg>
+      </button>
+      <button aria-label="Delete">
+        <svg class="icon"><use href="#icon-trash"></use></svg>
+      </button>
+    </div>
+  </main>
+</body>
+</html>

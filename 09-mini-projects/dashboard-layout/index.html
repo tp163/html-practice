@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Layout</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    .layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      grid-template-rows: 60px 1fr;
+      grid-template-areas:
+        "sidebar topbar"
+        "sidebar main";
+      min-height: 100vh;
+    }
+    header { grid-area: topbar; background: #fff; border-bottom: 1px solid #eee; display: flex; align-items: center; padding: 0 1.5rem; }
+    nav.sidebar { grid-area: sidebar; background: #111; color: white; padding: 1rem; }
+    nav.sidebar ul { list-style: none; padding: 0; }
+    nav.sidebar a { color: #ccc; text-decoration: none; display: block; padding: 0.5rem 0; }
+    nav.sidebar a:hover, nav.sidebar a:focus { color: white; }
+    main { grid-area: main; padding: 1.5rem; background: #fafafa; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+    .card { background: white; border: 1px solid #eee; border-radius: 8px; padding: 1rem; }
+    .card h3 { margin: 0 0 0.5rem; font-size: 0.9rem; color: #666; }
+    .card p { margin: 0; font-size: 1.5rem; font-weight: bold; }
+
+    @media (max-width: 700px) {
+      .layout { grid-template-columns: 1fr; grid-template-areas: "topbar" "main"; }
+      nav.sidebar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav class="sidebar" aria-label="Dashboard sections">
+      <h2 style="font-size:1rem;">Dashboard</h2>
+      <ul>
+        <li><a href="#" aria-current="page">Overview</a></li>
+        <li><a href="#">Analytics</a></li>
+        <li><a href="#">Settings</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <h1 style="font-size:1.1rem; margin:0;">Overview</h1>
+    </header>
+
+    <main>
+      <section class="cards" aria-label="Key metrics">
+        <div class="card">
+          <h3>Total Users</h3>
+          <p>12,480</p>
+        </div>
+        <div class="card">
+          <h3>Revenue</h3>
+          <p>$48,200</p>
+        </div>
+        <div class="card">
+          <h3>Active Sessions</h3>
+          <p>892</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

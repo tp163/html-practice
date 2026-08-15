@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Responsive Table</title>
+  <style>
+    table { border-collapse: collapse; width: 100%; }
+    caption { font-weight: bold; margin-bottom: 0.5rem; }
+    th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+    thead th { background: #f0f0f0; }
+
+    @media (max-width: 600px) {
+      table, thead, tbody, th, td, tr { display: block; }
+      thead tr { position: absolute; top: -9999px; left: -9999px; }
+      tr { margin-bottom: 1rem; border: 1px solid #999; }
+      td { border: none; position: relative; padding-left: 50%; }
+      td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0.5rem;
+        font-weight: bold;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Product Inventory</h1>
+
+    <table>
+      <caption>Current stock levels by product</caption>
+      <colgroup>
+        <col style="width: 40%">
+        <col style="width: 20%">
+        <col style="width: 20%">
+        <col style="width: 20%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Product</th>
+          <th scope="col">Price</th>
+          <th scope="col">Stock</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Product">Wireless Mouse</td>
+          <td data-label="Price">$25.00</td>
+          <td data-label="Stock">120</td>
+          <td data-label="Status">In Stock</td>
+        </tr>
+        <tr>
+          <td data-label="Product">Mechanical Keyboard</td>
+          <td data-label="Price">$85.00</td>
+          <td data-label="Stock">0</td>
+          <td data-label="Status">Out of Stock</td>
+        </tr>
+        <tr>
+          <td data-label="Product">USB-C Hub</td>
+          <td data-label="Price">$40.00</td>
+          <td data-label="Stock">45</td>
+          <td data-label="Status">In Stock</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

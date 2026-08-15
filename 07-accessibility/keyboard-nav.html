@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Keyboard-Accessible Modal</title>
+  <style>
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5);
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: white; padding: 1.5rem; border-radius: 8px; max-width: 400px;
+    }
+    .modal:focus { outline: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Focus-Trapped Modal</h1>
+    <button id="open-modal">Open Modal</button>
+  </main>
+
+  <div class="modal-overlay" id="overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1" id="modal">
+      <h2 id="modal-title">Confirm Action</h2>
+      <p>Are you sure you want to continue?</p>
+      <button id="confirm-btn">Confirm</button>
+      <button id="cancel-btn">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById('open-modal');
+    const overlay = document.getElementById('overlay');
+    const modal = document.getElementById('modal');
+    const confirmBtn = document.getElementById('confirm-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+    let lastFocused;
+
+    function openModal() {
+      lastFocused = document.activeElement;
+      overlay.classList.add('open');
+      modal.focus();
+      document.addEventListener('keydown', trapFocus);
+    }
+
+    function closeModal() {
+      overlay.classList.remove('open');
+      document.removeEventListener('keydown', trapFocus);
+      lastFocused.focus();
+    }
+
+    function trapFocus(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+
+      const focusable = modal.querySelectorAll('button');
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    openBtn.addEventListener('click', openModal);
+    cancelBtn.addEventListener('click', closeModal);
+    confirmBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeModal();
+    });
+  </script>
+</body>
+</html>

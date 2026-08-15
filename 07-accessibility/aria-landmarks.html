@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ARIA Landmarks & Live Regions</title>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header role="banner">
+    <h1>My App</h1>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <h2>Notifications Demo</h2>
+
+    <button id="notify">Trigger Notification</button>
+
+    <!-- aria-live region: screen readers announce changes automatically -->
+    <div id="status" role="status" aria-live="polite"></div>
+
+    <section aria-labelledby="search-heading">
+      <h2 id="search-heading">Search</h2>
+      <form role="search">
+        <label for="q">Search the site</label>
+        <input type="search" id="q" name="q">
+        <button type="submit">Search</button>
+      </form>
+    </section>
+  </main>
+
+  <aside aria-label="Related links">
+    <h2>See also</h2>
+    <ul>
+      <li><a href="#">Help Center</a></li>
+    </ul>
+  </aside>
+
+  <footer role="contentinfo">
+    <p>&copy; 2026 My App</p>
+  </footer>
+
+  <script>
+    document.getElementById('notify').addEventListener('click', () => {
+      document.getElementById('status').textContent =
+        `Notification triggered at ${new Date().toLocaleTimeString()}`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Accessible Semantic Form</title>
+</head>
+<body>
+  <main>
+    <h1>Contact Us</h1>
+
+    <form action="#" method="post">
+      <fieldset>
+        <legend>Personal Details</legend>
+
+        <div>
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" name="fullname" required
+                 aria-describedby="fullname-hint">
+          <small id="fullname-hint">As it appears on official documents</small>
+        </div>
+
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Message</legend>
+        <div>
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+      </fieldset>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </main>
+</body>
+</html>

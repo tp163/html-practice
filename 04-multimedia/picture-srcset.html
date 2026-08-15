@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Responsive Images: picture & srcset</title>
+</head>
+<body>
+  <main>
+    <h1>Responsive Images</h1>
+
+    <section>
+      <h2>Art-directed with &lt;picture&gt;</h2>
+      <picture>
+        <source media="(min-width: 800px)" srcset="https://placehold.co/1200x400?text=Wide">
+        <source media="(min-width: 500px)" srcset="https://placehold.co/800x600?text=Medium">
+        <img src="https://placehold.co/400x400?text=Small" alt="Responsive hero image" loading="lazy">
+      </picture>
+    </section>
+
+    <section>
+      <h2>Resolution switching with srcset</h2>
+      <img
+        src="https://placehold.co/600x400?text=1x"
+        srcset="
+          https://placehold.co/600x400?text=1x 600w,
+          https://placehold.co/1200x800?text=2x 1200w,
+          https://placehold.co/1800x1200?text=3x 1800w"
+        sizes="(max-width: 600px) 100vw, 600px"
+        alt="Image demonstrating srcset resolution switching"
+        loading="lazy">
+    </section>
+  </main>
+</body>
+</html>

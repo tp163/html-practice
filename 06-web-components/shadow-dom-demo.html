@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shadow DOM & Templates</title>
+</head>
+<body>
+  <main>
+    <h1>Shadow DOM with &lt;template&gt; and &lt;slot&gt;</h1>
+
+    <template id="alert-template">
+      <style>
+        .box {
+          border-left: 4px solid var(--accent, #333);
+          background: #f8f8f8;
+          padding: 0.75rem 1rem;
+          border-radius: 4px;
+          margin-bottom: 0.5rem;
+        }
+        .title { font-weight: bold; display: block; margin-bottom: 0.25rem; }
+      </style>
+      <div class="box">
+        <span class="title"><slot name="title">Notice</slot></span>
+        <slot>Default alert content.</slot>
+      </div>
+    </template>
+
+    <custom-alert style="--accent: crimson;">
+      <span slot="title">Error</span>
+      Something went wrong. Please try again.
+    </custom-alert>
+
+    <custom-alert style="--accent: #22c55e;">
+      <span slot="title">Success</span>
+      Your changes were saved.
+    </custom-alert>
+
+    <script>
+      class CustomAlert extends HTMLElement {
+        connectedCallback() {
+          const template = document.getElementById('alert-template');
+          const shadow = this.attachShadow({ mode: 'open' });
+          shadow.appendChild(template.content.cloneNode(true));
+        }
+      }
+
+      customElements.define('custom-alert', CustomAlert);
+    </script>
+  </main>
+</body>
+</html>

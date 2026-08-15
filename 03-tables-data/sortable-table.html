@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sortable Table</title>
+  <style>
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+    th { background: #f0f0f0; cursor: pointer; user-select: none; }
+    th[aria-sort="ascending"]::after { content: " ▲"; }
+    th[aria-sort="descending"]::after { content: " ▼"; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sortable Employee Table</h1>
+
+    <table id="sortable">
+      <thead>
+        <tr>
+          <th scope="col" data-type="string" aria-sort="none" tabindex="0">Name</th>
+          <th scope="col" data-type="number" aria-sort="none" tabindex="0">Age</th>
+          <th scope="col" data-type="string" aria-sort="none" tabindex="0">Department</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Alice Johnson</td><td>29</td><td>Engineering</td></tr>
+        <tr><td>Bob Smith</td><td>34</td><td>Design</td></tr>
+        <tr><td>Carla Diaz</td><td>25</td><td>Marketing</td></tr>
+        <tr><td>David Lee</td><td>41</td><td>Engineering</td></tr>
+      </tbody>
+    </table>
+
+    <script>
+      const table = document.getElementById('sortable');
+      const headers = table.querySelectorAll('th');
+      const tbody = table.querySelector('tbody');
+
+      headers.forEach((header, index) => {
+        function sort() {
+          const type = header.dataset.type;
+          const currentSort = header.getAttribute('aria-sort');
+          const ascending = currentSort !== 'ascending';
+
+          headers.forEach(h => h.setAttribute('aria-sort', 'none'));
+          header.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+
+          const rows = [...tbody.querySelectorAll('tr')];
+          rows.sort((a, b) => {
+            let valA = a.children[index].textContent.trim();
+            let valB = b.children[index].textContent.trim();
+            if (type === 'number') {
+              valA = Number(valA);
+              valB = Number(valB);
+            }
+            if (valA < valB) return ascending ? -1 : 1;
+            if (valA > valB) return ascending ? 1 : -1;
+            return 0;
+          });
+
+          rows.forEach(row => tbody.appendChild(row));
+        }
+
+        header.addEventListener('click', sort);
+        header.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            sort();
+          }
+        });
+      });
+    </script>
+  </main>
+</body>
+</html>

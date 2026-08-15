@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Custom Element</title>
+</head>
+<body>
+  <main>
+    <h1>Custom Elements</h1>
+
+    <user-card name="Alice Johnson" role="Frontend Engineer"></user-card>
+    <user-card name="Bob Smith" role="Backend Engineer"></user-card>
+
+    <script>
+      class UserCard extends HTMLElement {
+        static get observedAttributes() {
+          return ['name', 'role'];
+        }
+
+        connectedCallback() {
+          this.render();
+        }
+
+        attributeChangedCallback() {
+          this.render();
+        }
+
+        render() {
+          const name = this.getAttribute('name') || 'Unknown';
+          const role = this.getAttribute('role') || '';
+
+          this.innerHTML = `
+            <div style="border:1px solid #ccc; border-radius:8px; padding:1rem; margin-bottom:0.5rem; max-width:300px;">
+              <strong>${name}</strong>
+              <p style="margin:0.25rem 0 0; color:#666;">${role}</p>
+            </div>
+          `;
+        }
+      }
+
+      customElements.define('user-card', UserCard);
+    </script>
+  </main>
+</body>
+</html>
